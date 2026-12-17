@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio ke APK — Unduh Langsung File APK Android</title>
+  <meta name="description" content="Ubah aplikasi yang dibuat di Google AI Studio (ZIP, URL Cloud Run, atau kode HTML) menjadi file Android APK bertanda tangan yang langsung bisa diunduh dan dipasang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 11v6m-3-3 3 3 3-3' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+            <path d="M12 18h.01"></path>
+            <path d="M9 10l3 3 3-3"></path>
+            <path d="M12 7v6"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">AI Studio ke APK</span>
+          <span class="brand-sub">Kompilator & Pengunduh APK Android Langsung</span>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <div id="sdk-status" class="sdk-status">
+          <span class="sdk-dot"></span>
+          <span id="sdk-status-text">Memeriksa Android SDK...</span>
+        </div>
+        <button id="open-guide-btn" type="button" class="btn-ghost">Cara Pakai</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1>Unduh APK langsung dari aplikasi Google AI Studio</h1>
+      <p>Unggah ZIP hasil ekspor Google AI Studio, tempel tautan aplikasi Cloud Run, atau masukkan kode HTML — sistem akan mengompilasi, menandatangani, dan langsung mengunduh file <strong>.apk</strong> siap pasang.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Formulir Pembuat APK">
+        <form id="apk-form" novalidate>
+          <div class="panel-header">
+            <h2 class="panel-title">Sumber Aplikasi Google AI Studio</h2>
+            <span class="step-tag">Langkah 1 / 2</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Pilih sumber aplikasi">
+            <button type="button" id="tab-zip" class="mode-tab active" data-mode="zip" role="tab" aria-selected="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload ZIP
+            </button>
+            <button type="button" id="tab-url" class="mode-tab" data-mode="url" role="tab" aria-selected="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Link / URL
+            </button>
+            <button type="button" id="tab-html" class="mode-tab" data-mode="html" role="tab" aria-selected="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Tempel HTML
+            </button>
+          </div>
+
+          <!-- Mode 1: ZIP -->
+          <div id="panel-zip" class="mode-panel active">
+            <div id="zip-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih file ZIP dari Google AI Studio">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+              </div>
+              <p class="dropzone-title">Klik atau seret file ZIP Google AI Studio ke sini</p>
+              <p class="dropzone-sub">Mendukung proyek ZIP hasil unduhan AI Studio (HTML statis, folder dist/, atau Vite/React)</p>
+              <div id="zip-file-badge" class="file-selected" style="display:none;"></div>
+              <input id="zip-file-input" type="file" accept=".zip,application/zip" class="hidden-input" />
+            </div>
+          </div>
+
+          <!-- Mode 2: URL -->
+          <div id="panel-url" class="mode-panel">
+            <div class="field">
+              <label for="target-url">URL Aplikasi Google AI Studio</label>
+              <input id="target-url" type="url" placeholder="https://nama-aplikasi-xxxx.run.app" autocomplete="url" />
+              <div class="field-hint">Tempel tautan aplikasi yang sudah di-deploy dari Google AI Studio (Cloud Run, Firebase, Vercel, atau URL publik lainnya).</div>
+            </div>
+          </div>
+
+          <!-- Mode 3: HTML -->
+          <div id="panel-html" class="mode-panel">
+            <div class="field">
+              <div class="label-bar">
+                <label for="html-content">Kode HTML Aplikasi</label>
+                <button id="load-sample-html-btn" type="button" class="link-action">Muat Contoh Aplikasi AI Studio</button>
+              </div>
+              <textarea id="html-content" class="code-area" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <head><title>Aplikasi AI Studio</title></head>&#10;  <body>...</body>&#10;</html>"></textarea>
+              <div class="field-hint">Kode HTML akan dibundel langsung ke dalam APK sehingga dapat berjalan secara lokal (offline-ready).</div>
+            </div>
+          </div>
+
+          <div class="panel-header" style="margin-top: 26px;">
+            <h2 class="panel-title">Identitas & Tampilan Android</h2>
+            <span class="step-tag">Langkah 2 / 2</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="app-name">Nama Aplikasi</label>
+              <input id="app-name" type="text" value="AI Studio App" maxlength="50" required />
+            </div>
+            <div class="field">
+              <label for="package-name">Package ID (Unik)</label>
+              <input id="package-name" type="text" class="mono-input" value="com.aistudio.app" required />
+            </div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label for="orientation">Orientasi Layar</label>
+              <select id="orientation">
+                <option value="auto">Otomatis (Ikuti Perangkat)</option>
+                <option value="portrait">Potret (Vertikal)</option>
+                <option value="landscape">Lanskap (Horizontal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="version-name">Versi</label>
+              <input id="version-name" type="text" class="mono-input" value="1.0.0" />
+            </div>
+            <div class="field">
+              <label for="version-code">Kode Versi</label>
+              <input id="version-code" type="number" class="mono-input" value="1" min="1" max="99999" />
+            </div>
+          </div>
+
+          <div class="appearance-grid" style="margin-top: 4px;">
+            <div class="field">
+              <label>Warna Tema & Status Bar</label>
+              <div class="swatches" id="color-swatches">
+                <button type="button" class="swatch active" data-color="#0F766E" style="background:#0F766E" aria-label="Teal"></button>
+                <button type="button" class="swatch" data-color="#1D4ED8" style="background:#1D4ED8" aria-label="Biru"></button>
+                <button type="button" class="swatch" data-color="#0F172A" style="background:#0F172A" aria-label="Gelap"></button>
+                <button type="button" class="swatch" data-color="#C2410C" style="background:#C2410C" aria-label="Oranye"></button>
+                <button type="button" class="swatch" data-color="#15803D" style="background:#15803D" aria-label="Hijau"></button>
+                <button type="button" class="swatch" data-color="#BE123C" style="background:#BE123C" aria-label="Merah"></button>
+                <input id="theme-color" type="color" value="#0F766E" class="color-native" aria-label="Pilih warna kustom" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Ikon Launcher APK</label>
+              <div class="icon-upload-box">
+                <div class="icon-thumb">
+                  <canvas id="icon-preview-mini" width="96" height="96"></canvas>
+                </div>
+                <div class="icon-actions">
+                  <button id="upload-icon-btn" type="button" class="btn-sm">Unggah Gambar</button>
+                  <button id="reset-icon-btn" type="button" class="btn-sm" style="display:none;">Otomatis</button>
+                  <input id="icon-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden-input" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>Pengaturan Lanjutan & Izin Perangkat</summary>
+            <div class="advanced-body">
+              <div class="toggle-grid">
+                <label class="toggle-item">
+                  <input id="opt-fullscreen" type="checkbox" />
+                  <span>Mode Layar Penuh</span>
+                </label>
+                <label class="toggle-item">
+                  <input id="opt-zoom" type="checkbox" />
+                  <span>Izinkan Pinch-to-Zoom</span>
+                </label>
+                <label class="toggle-item">
+                  <input id="opt-camera" type="checkbox" checked />
+                  <span>Izin Kamera (Multimodal)</span>
+                </label>
+                <label class="toggle-item">
+                  <input id="opt-mic" type="checkbox" checked />
+                  <span>Izin Mikrofon (Suara AI)</span>
+                </label>
+                <label class="toggle-item">
+                  <input id="opt-location" type="checkbox" />
+                  <span>Izin Lokasi (GPS)</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="gemini-api-key">Gemini API Key (Opsional)</label>
+                <input id="gemini-api-key" type="password" class="mono-input" placeholder="AIza... (kosongkan jika tidak perlu disematkan)" autocomplete="off" />
+                <div class="field-hint">Hanya diisi jika aplikasi ZIP/HTML Anda membutuhkan variabel <code>GEMINI_API_KEY</code> di sisi klien.</div>
+              </div>
+            </div>
+          </details>
+
+          <div class="submit-bar">
+            <button id="build-btn" type="submit" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="build-btn-text">Bangun & Unduh APK Sekarang</span>
+            </button>
+          </div>
+
+          <!-- Progress panel -->
+          <div id="build-progress" class="build-progress" aria-live="polite">
+            <div class="progress-head">
+              <span id="progress-label">Mempersiapkan kompilasi...</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <pre id="build-log" class="build-log"></pre>
+          </div>
+
+          <div id="build-result" class="build-result">
+            <div class="result-top">
+              <div>
+                <h3 id="result-title" class="result-title">APK Berhasil Dibuat!</h3>
+                <div id="result-meta" class="result-meta"></div>
+              </div>
+              <a id="result-download-link" href="#" class="btn-download" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh File APK
+              </a>
+            </div>
+          </div>
+
+          <div id="build-error" class="build-error" role="alert"></div>
+        </form>
+      </section>
+
+      <aside>
+        <section class="panel" aria-label="Pratinjau Perangkat Android">
+          <div class="panel-header">
+            <h2 class="panel-title">Pratinjau Android</h2>
+            <div class="preview-toggle">
+              <button type="button" id="preview-home-btn" class="preview-btn active">Ikon</button>
+              <button type="button" id="preview-app-btn" class="preview-btn">Layar App</button>
+            </div>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div id="phone-statusbar" class="phone-statusbar">
+                  <span>09:41</span>
+                  <span class="phone-camera"></span>
+                  <span>5G 100%</span>
+                </div>
+
+                <!-- Launcher preview -->
+                <div id="phone-view-home" class="phone-view-home active">
+                  <div class="phone-clock">
+                    <div class="phone-clock-time">09:41</div>
+                    <div class="phone-clock-date">Android 15 • Siap Dipasang</div>
+                  </div>
+                  <div class="launcher-grid">
+                    <div class="launcher-app">
+                      <div class="launcher-icon">
+                        <canvas id="icon-preview-phone" width="128" height="128"></canvas>
+                      </div>
+                      <span id="phone-app-label" class="launcher-label">AI Studio App</span>
+                    </div>
+                    <div class="launcher-app">
+                      <div class="launcher-icon ghost"></div>
+                      <span class="launcher-label ghost">Kamera</span>
+                    </div>
+                    <div class="launcher-app">
+                      <div class="launcher-icon ghost"></div>
+                      <span class="launcher-label ghost">Browser</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- App screen preview -->
+                <div id="phone-view-app" class="phone-view-app">
+                  <iframe id="live-html-iframe" class="app-preview-iframe" sandbox="allow-scripts" title="Pratinjau HTML" style="display:none;"></iframe>
+                  <div id="app-preview-placeholder" class="app-preview-placeholder">
+                    <strong id="placeholder-title">AI Studio App</strong>
+                    <span id="placeholder-desc">Pilih ZIP, masukkan URL, atau tempel kode HTML untuk melihat pratinjau aplikasi Anda.</span>
+                  </div>
+                </div>
+
+                <div class="phone-nav-pill"><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-item">
+              <span class="spec-label">Package ID</span>
+              <span id="spec-pkg" class="spec-val">com.aistudio.app</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Target Android</span>
+              <span class="spec-val">Android 7–15 (API 24–35)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Versi</span>
+              <span id="spec-ver" class="spec-val">1.0.0 (1)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Penandatanganan</span>
+              <span class="spec-val">APK Sig v2 & v3</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Riwayat Unduhan APK">
+          <div class="panel-header">
+            <h2 class="panel-title">Riwayat APK</h2>
+            <span id="history-count" class="step-tag">0 file</span>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="history-empty">Belum ada APK yang dibuat. Hasil kompilasi akan tersimpan di sini agar bisa diunduh kembali.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="guide-title">Cara Mengubah Aplikasi Google AI Studio ke APK</h2>
+        <button id="close-guide-btn" type="button" class="btn-ghost">Tutup</button>
+      </div>
+      <ol class="guide-steps">
+        <li><strong>Dari Google AI Studio (ZIP):</strong> Buka proyek Anda di menu <em>Build</em> Google AI Studio, klik tombol <strong>Download App (ZIP)</strong>, lalu unggah file <code>.zip</code> tersebut di tab <strong>Upload ZIP</strong>.</li>
+        <li><strong>Dari Tautan Deploy (URL):</strong> Jika aplikasi AI Studio sudah dipublikasikan (misalnya ke Cloud Run), salin URL <code>https://...</code> dan tempel di tab <strong>Link / URL</strong>.</li>
+        <li><strong>Dari Kode Tunggal (HTML):</strong> Salin seluruh kode HTML/JS dari AI Studio, tempel di tab <strong>Tempel HTML</strong>.</li>
+        <li><strong>Klik Bangun & Unduh APK:</strong> Server akan langsung mengompilasi sumber daya (<code>aapt2</code>, <code>javac</code>, <code>d8</code>, <code>zipalign</code>, <code>apksigner</code>) dan mengunduh file <code>.apk</code> bertanda tangan otomatis.</li>
+        <li><strong>Pasang di HP Android:</strong> Transfer file <code>.apk</code> ke HP Android Anda, buka file tersebut, lalu aktifkan <em>Install unknown apps</em> jika diminta.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

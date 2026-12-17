@@ -1,0 +1,13 @@
+{
+  "name": "aistudio-apk-builder",
+  "version": "1.0.0",
+  "description": "Aplikasi web untuk mengonversi dan mengunduh langsung file APK Android dari aplikasi Google AI Studio (ZIP, URL, atau HTML).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

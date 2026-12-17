@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Pintar AI</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f4f7f6; color: #10201d; min-height: 100vh; padding: 18px; }
+    .card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    h1 { margin: 0 0 6px; font-size: 20px; color: #0f766e; }
+    p { margin: 0 0 12px; font-size: 13px; color: #526360; }
+    textarea { width: 100%; min-height: 84px; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { margin-top: 10px; width: 100%; background: #0f766e; color: #fff; border: 0; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .note { padding: 12px; background: #eff7f6; border-radius: 10px; margin-top: 8px; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Catatan Pintar AI</h1>
+    <p>Ganti file di folder <code>app-source/</code> dengan file <code>.zip</code> atau <code>index.html</code> hasil ekspor Google AI Studio Anda.</p>
+    <textarea id="inp" placeholder="Tulis ide atau tugas hari ini..."></textarea>
+    <button onclick="addNote()">Simpan Catatan</button>
+  </div>
+  <div class="card">
+    <strong>Daftar Catatan</strong>
+    <div id="list"></div>
+  </div>
+  <script>
+    const key = 'ai_studio_notes_v1';
+    let notes = ['APK berhasil dibangun otomatis via GitHub Actions!'];
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved) notes = JSON.parse(saved);
+    } catch (e) {}
+    function render() {
+      document.getElementById('list').innerHTML = notes.map((n) => '<div class="note">' + n.replace(/</g, '&lt;') + '</div>').join('');
+    }
+    function addNote() {
+      const el = document.getElementById('inp');
+      if (!el.value.trim()) return;
+      notes.unshift(el.value.trim());
+      try { localStorage.setItem(key, JSON.stringify(notes)); } catch (e) {}
+      el.value = '';
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>

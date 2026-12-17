@@ -1,0 +1,14 @@
+{
+  "mode": "app_folder",
+  "appName": "Catatan Pintar AI",
+  "packageName": "com.aistudio.catatanpintarai",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "themeColor": "#0F766E",
+  "orientation": "auto",
+  "fullscreen": false,
+  "enableZoom": false,
+  "enableCamera": true,
+  "enableMic": true,
+  "enableLocation": false
+}
